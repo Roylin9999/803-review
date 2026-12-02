@@ -49,6 +49,7 @@ const SUBJECTS = [
     name: "自然",
     tagline: "理化實驗與重點整理",
     links: [
+      { title: "元素偵探社：看部首認元素", type: "小遊戲", url: "science/elements/", note: "元素符號分類快手、連連看、闖關，還有全班賓果", isNew: true },
       { title: "光學成像實驗室：透鏡與面鏡", type: "小遊戲", url: "science/optics/", note: "拖動物體看光線與成像（2上 4-2、4-4）", isNew: true },
     ],
   },
@@ -58,6 +59,14 @@ const SUBJECTS = [
     tagline: "歷史、地理、公民",
     links: [
       { title: "Roy老師的社會探險地圖", type: "網頁", url: "social/", note: "地理・歷史・公民互動課、段考複習、宋朝穿越短片", isNew: true },
+    ],
+  },
+  {
+    id: "music",
+    name: "音樂",
+    tagline: "直笛練習與樂曲",
+    links: [
+      { title: "「手牽手」直笛練習", type: "網頁", url: "music/recorder/", note: "會發亮的直笛譜，可調速度、伴奏，點小節從那裡開始練（p.249）", isNew: true },
     ],
   },
 ];
@@ -77,19 +86,20 @@ const SUBJECTS = [
   --c-math: #7a4fb0;
   --c-science: #2e8a5a;
   --c-social: #b07a1e;
+  --c-music: #b0386e;
   --font-display: "LXGW WenKai TC", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
   --font-body: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #141a17; --surface: #1c2420; --ink: #e8eee9; --muted: #9daaa3; --line: #2e3833; --chalk: #a9d1bd;
-    --c-chinese: #e07a63; --c-english: #6fa3e0; --c-math: #b08ae0; --c-science: #5fc28d; --c-social: #dcaa4e;
+    --c-chinese: #e07a63; --c-english: #6fa3e0; --c-math: #b08ae0; --c-science: #5fc28d; --c-social: #dcaa4e; --c-music: #e07aa8;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #141a17; --surface: #1c2420; --ink: #e8eee9; --muted: #9daaa3; --line: #2e3833; --chalk: #a9d1bd;
-  --c-chinese: #e07a63; --c-english: #6fa3e0; --c-math: #b08ae0; --c-science: #5fc28d; --c-social: #dcaa4e;
+  --c-chinese: #e07a63; --c-english: #6fa3e0; --c-math: #b08ae0; --c-science: #5fc28d; --c-social: #dcaa4e; --c-music: #e07aa8;
   color-scheme: dark;
 }
 
@@ -127,7 +137,7 @@ h1 {
 /* 科目書背 */
 .spines {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 8px;
 }
 .spine {

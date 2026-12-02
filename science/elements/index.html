@@ -1,0 +1,863 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>803 元素偵探社</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+TC:wght@500;700;900&family=Fredoka:wght@500;600;700&display=swap">
+<style>
+/* 版面概念：聯絡簿同款多巴胺配色；四個部首各有一個顏色（金字旁橘、气字頭粉、石字旁紫、有水青藍），所有遊戲都圍繞「看部首破案」 */
+:root{
+  --bg1:#ffe3f1; --bg2:#fff6c9; --bg3:#d6f5ff;
+  --ink:#2a1d3d; --muted:#6f6488; --card:#ffffff; --line:#eadff5; --soft:#fbf7ff;
+  --pink:#ff4fa3; --yellow:#ffc22e; --cyan:#1fb6ff; --purple:#9b5cff; --green:#22c97a; --orange:#ff8a3d;
+  --good:#18b56b; --bad:#ff4d6d; --shadow:#2a1d3d;
+  --t-orange:#fff0e3; --t-pink:#ffe6f2; --t-purple:#f0e7ff; --t-cyan:#e1f5ff;
+  --f-zh:"Zen Maru Gothic","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --f-rad:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --f-sym:"Fredoka","Zen Maru Gothic",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg1:#2b1534; --bg2:#2a2414; --bg3:#102633;
+  --ink:#fbf2ff; --muted:#c3b4d6; --card:#221a30; --line:#3d3052; --soft:#2c2240;
+  --pink:#ff6bb5; --yellow:#ffd34d; --cyan:#4cc8ff; --purple:#b38aff; --green:#3fe08f; --orange:#ffa05c;
+  --good:#3fe08f; --bad:#ff7088; --shadow:#0b0612;
+  --t-orange:#46301d; --t-pink:#47203a; --t-purple:#33245a; --t-cyan:#163a4d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg1:#2b1534; --bg2:#2a2414; --bg3:#102633;
+  --ink:#fbf2ff; --muted:#c3b4d6; --card:#221a30; --line:#3d3052; --soft:#2c2240;
+  --pink:#ff6bb5; --yellow:#ffd34d; --cyan:#4cc8ff; --purple:#b38aff; --green:#3fe08f; --orange:#ffa05c;
+  --good:#3fe08f; --bad:#ff7088; --shadow:#0b0612;
+  --t-orange:#46301d; --t-pink:#47203a; --t-purple:#33245a; --t-cyan:#163a4d; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{background:var(--bg1)}
+body{min-height:100%;background:linear-gradient(135deg,var(--bg1) 0%,var(--bg2) 50%,var(--bg3) 100%) fixed;color:var(--ink);font-family:var(--f-zh);font-size:16px;line-height:1.6;font-weight:500;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:18px 40px}
+.wrap{max-width:820px;margin:0 auto;width:100%;display:flex;flex-direction:column;gap:18px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+h1{margin:0;text-wrap:balance;font-size:clamp(24px,5.5vw,32px);font-weight:900;letter-spacing:.04em}
+h1 em{font-style:normal;background:var(--yellow);color:#2a1d3d;padding:0 8px;border-radius:10px;margin-right:4px}
+
+/* 部首顏色 */
+[data-c="metal"]{--c:var(--orange);--t:var(--t-orange)}
+[data-c="gas"]{--c:var(--pink);--t:var(--t-pink)}
+[data-c="stone"]{--c:var(--purple);--t:var(--t-purple)}
+[data-c="water"]{--c:var(--cyan);--t:var(--t-cyan)}
+.rad{font-family:var(--f-rad);font-weight:900;line-height:1.1;color:var(--c)}
+
+/* 頁首 */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:14px}
+.brand-tiles{display:flex;gap:4px}
+.brand-tiles span{width:32px;height:40px;border-radius:9px;display:grid;place-items:center;font-family:var(--f-rad);font-weight:900;font-size:20px;color:#fff;border:2px solid var(--shadow);box-shadow:2px 2px 0 var(--shadow)}
+.brand-tiles span:nth-child(1){background:var(--orange);transform:rotate(-6deg)}
+.brand-tiles span:nth-child(2){background:var(--pink);transform:rotate(3deg)}
+.brand-tiles span:nth-child(3){background:var(--purple);transform:rotate(-2deg)}
+.brand-tiles span:nth-child(4){background:var(--cyan);transform:rotate(5deg)}
+.sub{color:var(--muted);font-size:14px;margin:0;font-weight:700}
+.ghost{background:var(--card);border:2px solid var(--shadow);border-radius:999px;padding:6px 16px;font-size:14px;font-weight:700;box-shadow:3px 3px 0 var(--shadow)}
+.ghost:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
+
+.panel{background:var(--card);border:2px solid var(--shadow);border-radius:22px;padding:16px 18px;display:flex;flex-direction:column;gap:12px;box-shadow:5px 5px 0 var(--purple)}
+.label{font-size:13px;letter-spacing:.1em;color:var(--purple);font-weight:900}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:var(--soft);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:700}
+.chip[aria-pressed="true"]{background:var(--pink);border-color:var(--shadow);color:#fff;box-shadow:2px 2px 0 var(--shadow)}
+.best{font-size:14px;color:var(--muted);font-weight:700;margin:0}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.progress{height:12px;background:var(--card);border:2px solid var(--shadow);border-radius:999px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--orange),var(--pink),var(--purple),var(--cyan));width:0;transition:width .3s}
+
+/* 破案口訣 */
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.rule{border:2.5px solid var(--c);background:var(--t);border-radius:16px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.rule .rad{font-size:34px}
+.rule b{font-size:15px;font-weight:900}
+.rule small{font-size:13px;color:var(--muted);font-weight:700;line-height:1.35}
+
+/* 模式按鈕 */
+.modes{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.mode{text-align:left;border:2px solid var(--shadow);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:6px;box-shadow:5px 5px 0 var(--shadow);transition:transform .12s,box-shadow .12s;color:#2a1d3d}
+.mode:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--shadow)}
+.mode:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--shadow)}
+.mode b{font-size:21px;font-weight:900}
+.mode span{font-size:14px;opacity:.85}
+.mode[data-go="learn"]{background:var(--yellow)}
+.mode[data-go="rush"]{background:var(--cyan)}
+.mode[data-go="match"]{background:var(--purple);color:#fff}
+.mode[data-go="quiz"]{background:var(--pink);color:#fff}
+
+/* 收集 */
+.collect-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;font-weight:900}
+.collect-top b{font-family:var(--f-sym);font-size:22px;color:var(--pink)}
+
+/* 元素卡 */
+.tile{position:relative;border:2.5px solid var(--c);background:var(--t);border-radius:14px;padding:8px 6px;text-align:center;display:flex;flex-direction:column;align-items:center;min-width:0;box-shadow:3px 3px 0 var(--c);transition:transform .12s;color:var(--ink)}
+.tile:hover{transform:translateY(-2px)}
+.tile .s{font-family:var(--f-sym);font-weight:700;font-size:28px;line-height:1.15;color:var(--c)}
+.tile .zh{font-weight:900;font-size:22px;line-height:1.3}
+.tile .mask{color:transparent;background:repeating-linear-gradient(45deg,var(--line) 0 6px,var(--soft) 6px 12px);border-radius:6px;user-select:none}
+.tile.done::after{content:"收集完成";position:absolute;top:-9px;right:-6px;font-size:10px;font-weight:900;background:var(--yellow);color:#2a1d3d;border:1.5px solid var(--shadow);border-radius:999px;padding:0 6px}
+.stars{font-size:12px;letter-spacing:1px;color:var(--yellow);line-height:1;margin-top:2px;-webkit-text-stroke:.6px var(--shadow)}
+.stars .off{color:transparent}
+.cathead{display:flex;align-items:center;gap:12px;border-radius:16px;padding:8px 14px;background:var(--t);border:2.5px solid var(--c)}
+.cathead .rad{font-size:38px}
+.cathead b{font-weight:900;font-size:17px}
+.cathead small{display:block;color:var(--muted);font-size:13px;font-weight:700}
+.egrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px}
+.note{font-size:16px;font-weight:700;background:var(--card);border:2px dashed var(--yellow);border-radius:16px;padding:10px 14px;margin:0;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+
+/* 遊戲卡片共用 */
+.qbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.hud{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.hud span{background:var(--card);border:2px solid var(--shadow);border-radius:999px;padding:3px 12px;font-family:var(--f-sym);font-weight:700;font-size:15px}
+.hearts{color:var(--bad);letter-spacing:2px}
+.hearts .off{color:var(--line)}
+.hud .combo{background:var(--orange);color:#fff}
+.qcard{background:var(--card);border:2.5px solid var(--shadow);border-radius:24px;padding:20px 18px;display:flex;flex-direction:column;gap:16px;box-shadow:6px 6px 0 var(--cyan)}
+.qtag{align-self:flex-start;font-size:13px;letter-spacing:.08em;font-weight:900;background:var(--yellow);color:#2a1d3d;border-radius:999px;padding:3px 12px}
+.qtext{font-size:clamp(21px,5vw,27px);font-weight:900;line-height:1.4}
+.qtext .big{font-family:var(--f-sym);font-size:1.5em;padding:0 4px;color:var(--pink)}
+.bigchar{display:block;font-size:clamp(68px,18vw,104px);font-weight:900;line-height:1.05}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{border:2.5px solid var(--shadow);border-radius:16px;padding:14px 10px;font-size:19px;font-weight:900;min-height:66px;box-shadow:3px 3px 0 var(--shadow);transition:transform .1s,box-shadow .1s;color:#2a1d3d}
+.opt:nth-child(1){background:#ffd6ea}.opt:nth-child(2){background:#fff1b8}.opt:nth-child(3){background:#cdefff}.opt:nth-child(4){background:#e6d9ff}
+.opt.sym{font-family:var(--f-sym);font-size:28px;font-weight:700}
+.opt.zhbig{font-size:32px}
+.opt .rad{font-size:28px;margin-right:6px;vertical-align:-3px;color:#2a1d3d}
+.opt:hover:not(:disabled){transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--shadow)}
+.opt:disabled{cursor:default;opacity:.5}
+.opt.right{opacity:1;background:var(--green);color:#fff}
+.opt.wrong{opacity:1;background:var(--bad);color:#fff}
+.opt.right .rad,.opt.wrong .rad{color:#fff}
+.typein{display:flex;gap:10px;flex-wrap:wrap}
+.typein input{flex:1;min-width:0;font-family:var(--f-sym);font-size:30px;font-weight:700;padding:10px 14px;border:2.5px solid var(--shadow);border-radius:16px;background:var(--soft);color:var(--ink);text-align:center}
+.btn{border:2.5px solid var(--shadow);background:var(--pink);color:#fff;border-radius:16px;padding:11px 22px;font-weight:900;font-size:17px;box-shadow:3px 3px 0 var(--shadow)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
+.btn.alt{background:var(--yellow);color:#2a1d3d}
+.fb{border-radius:16px;padding:12px 14px;font-weight:900;font-size:18px;display:flex;flex-direction:column;gap:4px;border:2.5px solid currentColor}
+.fb.ok{background:color-mix(in srgb,var(--good) 15%,var(--card));color:var(--good)}
+.fb.no{background:color-mix(in srgb,var(--bad) 13%,var(--card));color:var(--bad)}
+.fb small{color:var(--ink);font-weight:700;font-size:15px}
+.qcard.pop{animation:pop .35s}
+.qcard.shake{animation:shake .4s}
+@keyframes pop{40%{transform:scale(1.03)}}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.float{position:fixed;left:50%;top:40%;transform:translate(-50%,0);font-family:var(--f-sym);font-weight:700;font-size:40px;color:var(--pink);-webkit-text-stroke:1.5px var(--shadow);pointer-events:none;animation:up 1s forwards;z-index:20}
+@keyframes up{to{transform:translate(-50%,-90px);opacity:0}}
+
+/* 分類快手 */
+.rushel{display:flex;align-items:baseline;justify-content:center;gap:16px}
+.rushel .bigsym{font-family:var(--f-sym);font-size:clamp(30px,8vw,46px);font-weight:700;color:var(--pink)}
+.rushfb{text-align:center;font-weight:900;font-size:17px;min-height:1.7em}
+.rushfb.ok{color:var(--good)} .rushfb.no{color:var(--bad)}
+.bins{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.bin{border:2.5px solid var(--shadow);background:var(--t);border-radius:20px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:5px 5px 0 var(--c);font-weight:900;font-size:17px;min-height:110px;color:var(--ink);touch-action:manipulation}
+.bin:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--c)}
+.bin .rad{font-size:46px}
+
+/* 連連看 */
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mt{border:2.5px solid var(--shadow);border-radius:16px;min-height:80px;font-weight:900;font-size:32px;background:var(--soft);box-shadow:3px 3px 0 var(--shadow);color:var(--ink);transition:transform .12s;touch-action:manipulation}
+.mt.sym{font-family:var(--f-sym);font-weight:700;background:#fff1b8;color:#2a1d3d}
+.mt.sel{background:var(--pink);color:#fff;transform:translateY(-3px)}
+.mt.bad{background:var(--bad);color:#fff;animation:shake .4s}
+.mt.done{opacity:.12;box-shadow:none;cursor:default}
+
+/* 結算與戰績卡 */
+.score{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.score .n{font-family:var(--f-sym);font-weight:700;font-size:72px;line-height:1;background:linear-gradient(90deg,var(--orange),var(--pink),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
+.score .pass{font-weight:900;font-size:20px;color:var(--pink)}
+.titlecard{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.titlecard .rank{font-size:clamp(26px,7vw,36px);font-weight:900;background:var(--yellow);color:#2a1d3d;border:2.5px solid var(--shadow);border-radius:16px;padding:2px 14px;box-shadow:3px 3px 0 var(--shadow)}
+.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:var(--soft);border:2px solid var(--line);border-radius:14px;padding:8px 10px;text-align:center}
+.stat b{display:block;font-family:var(--f-sym);font-size:26px;line-height:1.2}
+.stat span{font-size:13px;color:var(--muted);font-weight:700}
+.namebox{display:flex;gap:10px;flex-wrap:wrap}
+.namebox input,.vin{flex:1;min-width:0;padding:10px 14px;border:2.5px solid var(--shadow);border-radius:14px;background:var(--soft);color:var(--ink);font:inherit;font-weight:700}
+.vin{width:100%}
+.playername{font-size:clamp(28px,8vw,40px);font-weight:900;line-height:1.2;border-bottom:4px solid var(--yellow);align-self:flex-start;padding-bottom:2px;overflow-wrap:anywhere}
+.codebox{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--ink);color:var(--card);border-radius:18px;padding:12px;text-align:center}
+.codebox span{font-size:13px;font-weight:900;letter-spacing:.2em;opacity:.8}
+.codebox b{font-family:var(--f-sym);font-size:clamp(28px,8vw,38px);letter-spacing:.08em;color:var(--yellow)}
+.codebox small{font-family:var(--f-sym);font-size:14px;opacity:.85}
+.memo{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.memo li{border:2px solid var(--line);border-left:6px solid var(--c,var(--orange));background:var(--soft);padding:8px 12px;border-radius:12px;font-size:15px}
+.memo li span{color:var(--muted)}
+
+.mode[data-go="bingo"]{background:var(--green);color:#fff}
+.mode[data-go="caller"]{background:var(--orange);color:#fff}
+.bingopanel{box-shadow:5px 5px 0 var(--green)}
+/* 賓果卡 */
+.bgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:620px;width:100%;margin:0 auto}
+.bc{aspect-ratio:1;max-width:100%;border:2.5px solid var(--shadow);border-radius:14px;background:var(--card);box-shadow:3px 3px 0 var(--shadow);font-family:var(--f-sym);font-weight:700;font-size:clamp(22px,6.5vw,38px);color:var(--ink);position:relative;touch-action:manipulation;transition:transform .1s}
+.bc:active{transform:scale(.95)}
+.bc.on{background:var(--pink);color:#fff}
+.bc.on::after{content:"✓";position:absolute;top:2px;right:6px;font-size:14px}
+.bc.line{background:var(--yellow);color:#2a1d3d}
+.bc.free{background:var(--yellow);color:#2a1d3d;font-family:var(--f-zh);font-size:clamp(14px,3.6vw,20px);font-weight:900}
+.overlay{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:color-mix(in srgb,var(--shadow) 55%,transparent);
+  padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.overlay .qcard{max-width:520px;width:100%;box-shadow:8px 8px 0 var(--yellow);text-align:center;align-items:center}
+.bingo-word{font-size:clamp(56px,16vw,96px);font-weight:900;line-height:1;background:linear-gradient(90deg,var(--orange),var(--pink),var(--purple),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lineels{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.lineels span{border:2px solid var(--shadow);border-radius:12px;padding:4px 10px;font-weight:900;background:var(--soft)}
+/* 叫號台（投影） */
+.wrap.wide{max-width:1200px}
+.callcard{align-items:center;text-align:center;min-height:42vh;justify-content:center}
+.clue{font-size:clamp(30px,4.6vw,58px);font-weight:900;line-height:1.35;text-wrap:balance;max-width:28ch}
+.clue.zhclue{font-size:clamp(90px,16vw,190px);line-height:1}
+.cans{font-size:clamp(34px,5vw,64px);font-weight:900;color:var(--pink)}
+.cans b{font-family:var(--f-sym);font-weight:700;margin-left:12px}
+.called{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px}
+.called span{border:2px solid var(--line);border-radius:12px;padding:4px;text-align:center;font-weight:900;color:var(--muted);background:var(--soft);line-height:1.2}
+.called span b{display:block;font-family:var(--f-sym);font-size:22px}
+.called span.hit{background:var(--t);border-color:var(--c);color:var(--ink)}
+.called span.hit b{color:var(--c)}
+.called span.now{outline:3px solid var(--pink);outline-offset:2px}
+@media (max-width:620px){
+  .rules,.bins{grid-template-columns:repeat(2,1fr)}
+  .modes{grid-template-columns:1fr}
+}
+@media (max-width:420px){.mgrid{grid-template-columns:repeat(3,1fr)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="brand-tiles" aria-hidden="true"><span>釒</span><span>气</span><span>石</span><span>氵</span></div>
+      <div><h1><em>803</em>元素偵探社</h1><p class="sub">看部首猜身分，認出常見元素的符號</p></div>
+    </div>
+    <button class="ghost" id="homeBtn" hidden>← 回偵探社</button>
+  </header>
+
+  <!-- 偵探社（首頁） -->
+  <section id="home" class="wrap">
+    <div class="panel">
+      <div class="label">破案口訣：看部首就知道它是什麼</div>
+      <div class="rules" id="rules"></div>
+    </div>
+    <div class="panel">
+      <div class="collect-top"><span>我的元素檔案</span><span><b id="colN">0</b> / <span id="colT">0</span> 張收集完成</span></div>
+      <div class="progress"><i id="colBar"></i></div>
+      <p class="best" id="bestLine"></p>
+    </div>
+    <div class="panel bingopanel">
+      <div class="label">全班一起玩</div>
+      <div class="modes">
+        <button class="mode" data-go="bingo"><b>元素賓果</b><span>拿一張賓果卡，看線索點符號，連成一線喊「賓果！」</span></button>
+        <button class="mode" data-go="caller"><b>老師叫號台</b><span>投影在大螢幕上，按「下一個」出線索</span></button>
+      </div>
+    </div>
+    <div class="label" style="margin-top:4px">自己練習</div>
+    <div class="row" id="homeExtra" style="justify-content:flex-start"></div>
+    <div class="modes">
+      <button class="mode" data-go="learn"><b>元素檔案庫</b><span>依部首分好的元素卡，點開看生活小檔案</span></button>
+      <button class="mode" data-go="rush"><b>分類快手</b><span id="rushDesc">60 秒內把元素丟進對的箱子</span></button>
+      <button class="mode" data-go="match"><b>配對連連看</b><span>中文和符號配成一對，越快越好</span></button>
+      <button class="mode" data-go="quiz"><b>偵探闖關</b><span id="quizDesc">3 顆愛心闖 20 關</span></button>
+    </div>
+    <div class="row" style="justify-content:flex-start">
+      <button class="ghost" data-go="verify">老師驗證</button>
+      <button class="ghost" id="resetBtn">換人玩</button>
+    </div>
+  </section>
+
+  <!-- 元素賓果（學生） -->
+  <section id="bingo" hidden class="wrap" style="gap:14px">
+    <div class="qbar"><div class="hud"><span id="bCardNo"></span></div><div class="hud"><span id="bLines">0 條線</span></div></div>
+    <p class="best">看大螢幕上的線索，在你的卡上點對應的元素符號。直的、橫的或斜的連成一條線，就舉手喊「賓果！」</p>
+    <div class="bgrid" id="bgrid"></div>
+    <div class="row"><button class="ghost" id="bClear">清除記號</button><button class="ghost" id="bNew">換一張卡</button></div>
+  </section>
+
+  <!-- 老師叫號台（投影） -->
+  <section id="caller" hidden class="wrap wide" style="gap:14px">
+    <div class="qbar">
+      <div class="chips" id="cModes"></div>
+      <div class="hud"><span id="cCount"></span></div>
+    </div>
+    <div class="qcard callcard">
+      <div class="qtag" id="cTag">準備好了嗎？</div>
+      <div class="clue" id="cClue">按「下一個」開始叫號</div>
+      <div class="cans" id="cAns" hidden></div>
+      <div class="row" style="justify-content:center">
+        <button class="btn alt" id="cReveal" hidden>揭曉答案</button>
+        <button class="btn" id="cNext">下一個 →</button>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="label">已經叫過的元素（學生喊賓果時，對照這裡）</div>
+      <div class="called" id="cBoard"></div>
+    </div>
+    <div class="row" style="justify-content:space-between">
+      <p class="best">電腦可以按空白鍵叫下一個。學生的線上每一個元素都要在上面亮起來才算數。</p>
+      <button class="ghost" id="cRestart">重新開始一局</button>
+    </div>
+  </section>
+
+  <!-- 檔案庫 -->
+  <section id="learn" hidden class="wrap" style="gap:14px">
+    <div class="panel">
+      <div class="label">遮住哪一項？點卡片可以翻開</div>
+      <div class="chips" id="maskChips"></div>
+    </div>
+    <p class="note" id="noteLine">點任何一張卡，這裡會出現它的生活小檔案。</p>
+    <div id="catalog" class="wrap" style="gap:14px"></div>
+  </section>
+
+  <!-- 分類快手 -->
+  <section id="rush" hidden class="wrap" style="gap:12px">
+    <div id="rushPlay" class="wrap" style="gap:12px">
+      <div class="qbar"><div class="hud"><span id="rushTime"></span></div><div class="hud" id="rushHud"></div></div>
+      <div class="progress"><i id="rushBar"></i></div>
+      <div class="qcard" id="rushCardBox">
+        <div class="qtag">這個元素該進哪個箱子？</div>
+        <div class="rushel" id="rushCard"></div>
+        <div class="rushfb" id="rushFb">看部首就知道！</div>
+      </div>
+      <div class="bins" id="rushBins"></div>
+    </div>
+    <div id="rushEnd" class="qcard" hidden></div>
+  </section>
+
+  <!-- 連連看 -->
+  <section id="match" hidden class="wrap" style="gap:12px">
+    <div class="qbar"><div class="hud"><span id="matchTime">0:00</span></div><div class="hud"><span id="matchLeft"></span></div></div>
+    <div class="qcard">
+      <div class="qtag">點一個中文、再點它的符號</div>
+      <div class="mgrid" id="mgrid"></div>
+      <div id="matchEnd" hidden class="wrap" style="gap:14px"></div>
+    </div>
+  </section>
+
+  <!-- 闖關 -->
+  <section id="play" hidden class="wrap" style="gap:12px">
+    <div class="qbar"><div class="hud" id="hudL"></div><div class="hud" id="hudR"></div></div>
+    <div class="progress"><i id="prog"></i></div>
+    <div class="qcard" id="qcard"></div>
+  </section>
+
+  <!-- 結算 -->
+  <section id="result" hidden class="wrap">
+    <div class="qcard" id="resCard" style="box-shadow:6px 6px 0 var(--pink)"></div>
+  </section>
+
+  <!-- 老師驗證 -->
+  <section id="verify" hidden class="wrap">
+    <form class="panel" id="verifyForm">
+      <div class="label">老師驗證戰績卡</div>
+      <p class="best">照學生截圖上的內容輸入，確認截圖沒有被改過。</p>
+      <input class="vin" id="vName" placeholder="名字（和戰績卡上一模一樣，含座號）" required>
+      <input class="vin" id="vPts" placeholder="分數" inputmode="numeric" required>
+      <input class="vin" id="vCode" placeholder="驗證碼，例如 T2K9A-4F7Q" autocapitalize="characters" required>
+      <div class="row"><button class="btn">驗證</button></div>
+      <div id="vResult" hidden></div>
+    </form>
+  </section>
+</div>
+
+<div class="overlay" id="bOver" hidden>
+  <div class="qcard">
+    <div class="bingo-word">賓果！</div>
+    <div class="qtext" id="bOverTitle"></div>
+    <div class="lineels" id="bOverEls"></div>
+    <p class="best">舉手把這個畫面給老師看，老師會對照「已經叫過的元素」。</p>
+    <button class="btn" id="bOverClose">繼續玩，挑戰更多條線</button>
+  </div>
+</div>
+
+<script>
+// ================= 可修改設定（老師改這裡） =================
+const CONFIG = {
+  CLASS_NAME: '803',          // 班級
+  ROUNDS: 20,                 // 偵探闖關的關數
+  HEARTS: 3,                  // 偵探闖關的愛心數
+  BASE_POINTS: 10,            // 每關基本分；連對 3 關 ×2、連對 6 關 ×3（20 關全對滿分 530）
+  STARS_TO_COLLECT: 3,        // 一個元素答對幾次算收集完成
+  RUSH_SECONDS: 60,           // 分類快手的秒數
+  MATCH_PAIRS: 6,             // 連連看一盤幾組
+  SECRET: 'baoshan-803-element', // 驗證碼密語：改成只有你知道的字（改了之後舊戰績卡會驗不過）
+  // 稱號：依闖關得分由高到低判斷
+  TITLES: [
+    {min:400, name:'元素大偵探'},
+    {min:250, name:'部首神探'},
+    {min:120, name:'元素調查員'},
+    {min:0,   name:'見習偵探'},
+  ],
+};
+// 元素清單：[中文, 符號, 類別, 生活小檔案]；類別 metal 金字旁、gas 气字頭、stone 石字旁、water 有水
+// 生活小檔案不要寫到元素自己的中文字（會變成送分題）
+const ELEMENTS = [
+  ['鋰','Li','metal','手機的充電電池就是用它做的，是最輕的金屬'],
+  ['鈉','Na','metal','很活潑，要泡在油裡保存；食鹽裡也有它'],
+  ['鉀','K','metal','很活潑，香蕉裡含有它，植物肥料也需要它'],
+  ['鎂','Mg','metal','燃燒時會發出刺眼的白光'],
+  ['鈣','Ca','metal','骨骼和牙齒的重要成分'],
+  ['鋇','Ba','metal','腸胃 X 光攝影喝的顯影劑含有它'],
+  ['鋁','Al','metal','質輕，表面氧化層能防鏽，常做窗框和飲料罐'],
+  ['鐵','Fe','metal','建築和機械最常用的金屬，潮濕時會生鏽'],
+  ['銅','Cu','metal','紅褐色，導電性佳，常用來做電線'],
+  ['鋅','Zn','metal','鍍在鐵上可以防鏽，乾電池外殼也用它'],
+  ['銀','Ag','metal','導電、導熱性是所有金屬中最好的'],
+  ['金','Au','metal','黃色、延展性最大、不易生鏽，常做飾品'],
+  ['鉛','Pb','metal','又重又軟，汽車的蓄電池裡有它'],
+  ['錫','Sn','metal','熔點低，焊接電路的焊料主要成分'],
+  ['鎳','Ni','metal','常用來做硬幣和電鍍'],
+  ['鈷','Co','metal','可以做成藍色顏料，也用在充電電池裡'],
+  ['鈦','Ti','metal','輕又堅固，用來做人工關節和眼鏡框'],
+  ['鎢','W','metal','熔點最高的金屬，傳統燈泡的燈絲'],
+  ['鉑','Pt','metal','俗稱白金，很昂貴的貴金屬'],
+  ['錳','Mn','metal','乾電池裡的黑色粉末含有它'],
+  ['鉻','Cr','metal','加進鋼裡變成不鏽鋼，表面亮晶晶'],
+  ['氫','H','gas','密度最小、最輕的氣體，可以燃燒'],
+  ['氦','He','gas','比空氣輕，用來填充飄浮的氣球'],
+  ['氮','N','gas','空氣中含量最多（約 78%），性質安定'],
+  ['氧','O','gas','可以助燃，呼吸和燃燒都需要它'],
+  ['氟','F','gas','牙膏裡加了它來預防蛀牙'],
+  ['氖','Ne','gas','通電會發出紅光，用在霓虹燈'],
+  ['氯','Cl','gas','黃綠色有毒氣體，自來水用它消毒'],
+  ['氬','Ar','gas','空氣中含量第三多，填充在燈泡裡'],
+  ['碳','C','stone','石墨可以導電做電極，鑽石硬度極高'],
+  ['矽','Si','stone','半導體晶片、太陽能板的核心材料'],
+  ['磷','P','stone','火柴盒側邊的摩擦面含有它'],
+  ['硫','S','stone','黃色固體，易碎、不導電，火山口常見'],
+  ['碘','I','stone','紫黑色固體，加熱會直接變成紫色氣體'],
+  ['硼','B','stone','耐熱玻璃（像實驗室的燒杯）裡加了它'],
+  ['汞','Hg','water','常溫下唯一的液態金屬，舊式溫度計裡的銀色液體'],
+  ['溴','Br','water','常溫下唯一的液態非金屬，紅棕色、有刺激性'],
+];
+// ===========================================================
+
+const CATS = {
+  metal:{rad:'釒', rule:'金字旁', name:'金屬',       desc:'常溫是固體，有金屬光澤、會導電'},
+  gas:  {rad:'气', rule:'气字頭', name:'氣體',       desc:'常溫是氣體（都是非金屬）'},
+  stone:{rad:'石', rule:'石字旁', name:'固態非金屬', desc:'常溫是固體，大多易碎、不導電'},
+  water:{rad:'氵', rule:'有水',   name:'液體',       desc:'常溫是液體：汞是金屬、溴是非金屬'},
+};
+const E = ELEMENTS.map(([zh,s,c,note])=>({zh,s,c,note}));
+const bySym = Object.fromEntries(E.map(e=>[e.s,e]));
+const QTYPES = ['sort','zh2sym','sym2zh','note','odd','type'];
+const CHEER = ['破案！','讚啦！','太神了！','線索全中！','完美推理！','記得超熟！'];
+const OOPS  = ['差一點點！','沒關係，記起來就好','這個元素比較狡猾','下次一定認得它'];
+
+const store = {
+  get(k,d){try{const v=localStorage.getItem('el803_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem('el803_'+k,JSON.stringify(v))}catch(e){}},
+  del(k){try{localStorage.removeItem('el803_'+k)}catch(e){}},
+};
+const st = { stars: store.get('stars', {}) || {}, mask:'none', revealed:new Set() };
+const $ = id => document.getElementById(id);
+const rnd = a => a[Math.floor(Math.random()*a.length)];
+const shuffle = a => {a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const label = e => `${e.zh} ${e.s}`;
+const explain = e => `${label(e)}｜${CATS[e.c].rule} → ${CATS[e.c].name}。${e.note}`;
+const fmt = ms => {const s=Math.round(ms/1000);return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};
+const starOf = s => Math.min(st.stars[s]||0, CONFIG.STARS_TO_COLLECT);
+const starHTML = n => `<span class="stars" aria-label="${n} 顆星">${'★'.repeat(n)}<span class="off">${'★'.repeat(CONFIG.STARS_TO_COLLECT-n)}</span></span>`;
+const maxScore = () => { let t=0; for(let i=1;i<=CONFIG.ROUNDS;i++) t+=CONFIG.BASE_POINTS*(i>=6?3:i>=3?2:1); return t; };
+function addStar(e){ // 回傳 true 代表這次剛好收集完成
+  const before = starOf(e.s); st.stars[e.s]=(st.stars[e.s]||0)+1; store.set('stars', st.stars);
+  return before < CONFIG.STARS_TO_COLLECT && starOf(e.s) >= CONFIG.STARS_TO_COLLECT;
+}
+function floatText(t){ const d=document.createElement('div'); d.className='float'; d.textContent=t; document.body.appendChild(d); setTimeout(()=>d.remove(),1000); }
+function bump(el, ok){ el.classList.remove('pop','shake'); void el.offsetWidth; el.classList.add(ok?'pop':'shake'); }
+
+/* ---------- 首頁 ---------- */
+$('rules').innerHTML = Object.entries(CATS).map(([c,k])=>`<div class="rule" data-c="${c}"><span class="rad">${k.rad}</span><b>${k.rule} → ${k.name}</b><small>${c==='water'?'汞、溴':E.filter(e=>e.c===c).slice(0,4).map(e=>e.zh).join('、')+'…'}</small></div>`).join('');
+$('rushBins').innerHTML = Object.entries(CATS).map(([c,k])=>`<button class="bin" data-c="${c}" data-cat="${c}"><span class="rad">${k.rad}</span>${k.name}</button>`).join('');
+function renderHome(){
+  const done = E.filter(e=>starOf(e.s)>=CONFIG.STARS_TO_COLLECT).length;
+  $('colN').textContent = done; $('colT').textContent = E.length;
+  $('colBar').style.width = (done/E.length*100)+'%';
+  const rb = store.get('rushBest',null), mb = store.get('matchBest',null), qb = store.get('best',null);
+  const bits = [];
+  if(qb) bits.push(`闖關最高 ${qb.pts} 分`); if(rb!=null) bits.push(`分類快手最高 ${rb} 個`); if(mb!=null) bits.push(`連連看最快 ${fmt(mb)}`);
+  $('bestLine').textContent = (bits.length? '這台平板的紀錄：'+bits.join('｜')+'。':'') + `每個元素答對 ${CONFIG.STARS_TO_COLLECT} 次就能收進檔案。`;
+  $('rushDesc').textContent = `${CONFIG.RUSH_SECONDS} 秒內把元素丟進對的部首箱子`;
+  const run = store.get('run', null), card = store.get('card', null);
+  $('quizDesc').textContent = run && (run.hearts<=0||run.i>=run.qn) ? '上一局已經結束，點這裡領取戰績卡'
+    : run ? `接著上次：第 ${run.i+1} 關，剩 ${run.hearts} 顆愛心，${run.pts} 分`
+    : `${CONFIG.HEARTS} 顆愛心闖 ${CONFIG.ROUNDS} 關，滿分 ${maxScore()}，可領戰績卡`;
+  $('homeExtra').innerHTML = (card?'<button class="ghost" data-go="card">看上一張戰績卡</button>':'')
+                           + (run?'<button class="ghost" data-go="quiznew">放棄這局，重新闖關</button>':'');
+  $('homeExtra').hidden = !card && !run;
+}
+let resetArm = false;
+$('resetBtn').onclick = ()=>{
+  const b = $('resetBtn');
+  if(!resetArm){ resetArm=true; b.textContent='會清掉這台平板的星星和紀錄，再按一次確定'; setTimeout(()=>{resetArm=false; b.textContent='換人玩';},4000); return; }
+  ['run','card','stars','rushBest','matchBest','best','name'].forEach(store.del);
+  st.stars = {}; resetArm=false; b.textContent='換人玩'; renderHome();
+};
+
+/* ---------- 換頁 ---------- */
+let rush=null, match=null, game=null;
+function stopTimers(){ clearInterval(rush?.timer); clearInterval(match?.timer); }
+document.addEventListener('click', ev=>{ const go = ev.target.closest('[data-go]'); if(go) show(go.dataset.go); });
+$('homeBtn').onclick = ()=>show('home');
+function show(name){
+  stopTimers();
+  ['home','learn','rush','match','play','result','verify','bingo','caller'].forEach(id=>$(id).hidden=true);
+  $('homeBtn').hidden = name==='home';
+  if(name==='home'){ $('home').hidden=false; renderHome(); }
+  if(name==='learn'){ $('learn').hidden=false; st.revealed.clear(); renderLearn(); }
+  if(name==='bingo'){ $('bingo').hidden=false; openBingo(); }
+  if(name==='caller'){ $('caller').hidden=false; renderCaller(); }
+  if(name==='rush'){ $('rush').hidden=false; startRush(); }
+  if(name==='match'){ $('match').hidden=false; startMatch(); }
+  if(name==='quiz'){ $('play').hidden=false; startGame(false); }
+  if(name==='quiznew'){ $('play').hidden=false; startGame(true); }
+  if(name==='card'){ const c=store.get('card',null); if(c){ $('result').hidden=false; showCard(c); } else { $('home').hidden=false; renderHome(); } }
+  if(name==='verify'){ $('verify').hidden=false; $('vResult').hidden=true; }
+  window.scrollTo(0,0);
+}
+
+/* ---------- 元素賓果（學生的卡） ---------- */
+const LINES = [];
+for(let i=0;i<5;i++){ LINES.push([0,1,2,3,4].map(j=>i*5+j)); LINES.push([0,1,2,3,4].map(j=>j*5+i)); }
+LINES.push([0,6,12,18,24]); LINES.push([4,8,12,16,20]);
+let bcard = null;
+function newCard(){
+  const picks = shuffle(E).slice(0,24).map(e=>e.s);
+  picks.splice(12,0,'★');
+  bcard = {cells:picks, marks:picks.map(x=>x==='★'), no:String(Math.floor(100+Math.random()*900)), lines:0};
+  store.set('bcard', bcard);
+}
+function openBingo(){ bcard = store.get('bcard', null); if(!bcard) newCard(); renderBingo(); }
+function doneLines(){ return LINES.filter(l=>l.every(i=>bcard.marks[i])); }
+function renderBingo(){
+  const lines = doneLines(), onLine = new Set(lines.flat());
+  $('bCardNo').textContent = `賓果卡 No.${bcard.no}`;
+  $('bLines').textContent = `${lines.length} 條線`;
+  $('bgrid').innerHTML = bcard.cells.map((x,i)=> x==='★'
+    ? `<button class="bc free ${onLine.has(i)?'line':''}" disabled>★<br>免費</button>`
+    : `<button class="bc ${bcard.marks[i]?(onLine.has(i)?'on line':'on'):''}" data-b="${i}" aria-pressed="${bcard.marks[i]}">${x}</button>`).join('');
+}
+$('bgrid').addEventListener('click', ev=>{
+  const b = ev.target.closest('[data-b]'); if(!b) return;
+  const i = +b.dataset.b; bcard.marks[i] = !bcard.marks[i];
+  const lines = doneLines();
+  if(lines.length > bcard.lines){
+    const fresh = lines.find(l=>l.includes(i)) || lines[lines.length-1];
+    $('bOverTitle').textContent = `第 ${lines.length} 條線！`;
+    $('bOverEls').innerHTML = fresh.filter(k=>bcard.cells[k]!=='★').map(k=>`<span>${label(bySym[bcard.cells[k]])}</span>`).join('');
+    $('bOver').hidden = false;
+  }
+  bcard.lines = lines.length; store.set('bcard', bcard); renderBingo();
+});
+$('bOverClose').onclick = ()=>{ $('bOver').hidden = true; };
+function twoStep(btn, idle, armed, action){
+  let arm=false;
+  btn.onclick = ()=>{ if(!arm){ arm=true; btn.textContent=armed; setTimeout(()=>{arm=false; btn.textContent=idle;},4000); return; }
+    arm=false; btn.textContent=idle; action(); };
+}
+twoStep($('bClear'), '清除記號', '確定清掉所有記號？再按一次', ()=>{ bcard.marks = bcard.cells.map(x=>x==='★'); bcard.lines=0; store.set('bcard', bcard); renderBingo(); });
+twoStep($('bNew'), '換一張卡', '換卡會清掉記號，再按一次確定', ()=>{ newCard(); renderBingo(); });
+
+/* ---------- 老師叫號台 ---------- */
+const CMODES = [{id:'zh',n:'念中文名'},{id:'note',n:'給生活線索'},{id:'mix',n:'兩種輪流'}];
+let caller = store.get('caller', null);
+function newCaller(){ caller = {seq:shuffle(E).map(e=>e.s), idx:-1, revealed:false, mode:caller?.mode||'mix'}; store.set('caller', caller); }
+if(!caller) newCaller();
+function clueKind(i){ return caller.mode==='mix' ? (i%2 ? 'note' : 'zh') : caller.mode; }
+function renderCaller(){
+  $('cModes').innerHTML = CMODES.map(m=>`<button class="chip" data-cmode="${m.id}" aria-pressed="${caller.mode===m.id}">${m.n}</button>`).join('');
+  const i = caller.idx, total = caller.seq.length;
+  $('cCount').textContent = `已叫 ${Math.max(0,i+1)} / ${total}`;
+  const clue = $('cClue');
+  if(i<0){ $('cTag').textContent='準備好了嗎？'; clue.className='clue'; clue.textContent='按「下一個」開始叫號'; $('cAns').hidden=true; $('cReveal').hidden=true; }
+  else {
+    const e = bySym[caller.seq[i]], k = clueKind(i);
+    $('cTag').textContent = `第 ${i+1} 個｜${k==='zh'?'找出這個元素的符號':'猜猜這是哪個元素'}`;
+    clue.className = 'clue'+(k==='zh'?' zhclue':'');
+    clue.textContent = k==='zh' ? e.zh : e.note;
+    $('cAns').hidden = !caller.revealed;
+    $('cAns').innerHTML = `${e.zh}<b>${e.s}</b>`;
+    $('cReveal').hidden = caller.revealed;
+  }
+  $('cNext').textContent = i>=total-1 ? '全部叫完了' : '下一個 →';
+  $('cNext').disabled = i>=total-1;
+  const called = new Set(caller.seq.slice(0, i+1));
+  $('cBoard').innerHTML = E.map(e=>`<span data-c="${e.c}" class="${called.has(e.s)?'hit':''} ${caller.seq[i]===e.s?'now':''}"><b>${e.s}</b>${e.zh}</span>`).join('');
+}
+function callerNext(){ document.activeElement?.blur?.(); if(caller.idx >= caller.seq.length-1) return; caller.idx++; caller.revealed=false; store.set('caller', caller); renderCaller(); }
+$('cNext').onclick = callerNext;
+$('cReveal').onclick = ()=>{ caller.revealed=true; store.set('caller', caller); renderCaller(); };
+$('cModes').addEventListener('click', ev=>{ const m=ev.target.closest('[data-cmode]'); if(!m) return; caller.mode=m.dataset.cmode; store.set('caller', caller); renderCaller(); });
+twoStep($('cRestart'), '重新開始一局', '會從頭重新叫號，再按一次確定', ()=>{ newCaller(); renderCaller(); });
+document.addEventListener('keydown', ev=>{
+  if($('caller').hidden || ev.target.closest?.('input')) return;
+  if(ev.key===' ' || ev.key==='ArrowRight'){ ev.preventDefault(); callerNext(); }
+  if(ev.key==='Enter'){ ev.preventDefault(); caller.revealed=true; store.set('caller', caller); renderCaller(); }
+});
+
+/* ---------- 檔案庫 ---------- */
+const MASKS=[{id:'none',n:'全部顯示'},{id:'zh',n:'遮中文'},{id:'s',n:'遮符號'}];
+function renderLearn(){
+  $('maskChips').innerHTML = MASKS.map(m=>`<button class="chip" data-mask="${m.id}" aria-pressed="${st.mask===m.id}">${m.n}</button>`).join('');
+  $('catalog').innerHTML = Object.entries(CATS).map(([c,k])=>`
+    <div class="cathead" data-c="${c}"><span class="rad">${k.rad}</span><div><b>${k.rule} → ${k.name}</b><small>${k.desc}</small></div></div>
+    <div class="egrid">${E.filter(e=>e.c===c).map(e=>{
+      const open = st.revealed.has(e.s), n = starOf(e.s), m = f => !open && st.mask===f ? ' mask':'';
+      return `<button class="tile${n>=CONFIG.STARS_TO_COLLECT?' done':''}" data-c="${c}" data-el="${e.s}" aria-label="${label(e)}"><span class="s${m('s')}">${e.s}</span><span class="zh${m('zh')}">${e.zh}</span>${starHTML(n)}</button>`;
+    }).join('')}</div>`).join('');
+}
+$('learn').addEventListener('click',ev=>{
+  const m = ev.target.closest('[data-mask]');
+  if(m){ st.mask=m.dataset.mask; st.revealed.clear(); renderLearn(); return; }
+  const t = ev.target.closest('[data-el]');
+  if(t){ const e=bySym[t.dataset.el]; st.revealed.has(e.s)?st.revealed.delete(e.s):st.revealed.add(e.s);
+    $('noteLine').textContent = `${label(e)}（${CATS[e.c].rule}・${CATS[e.c].name}）：${e.note}`; renderLearn(); }
+});
+
+/* ---------- 分類快手 ---------- */
+function startRush(){
+  rush = {score:0, combo:0, bestCombo:0, miss:[], cur:null, over:false, end:Date.now()+CONFIG.RUSH_SECONDS*1000};
+  $('rushPlay').hidden=false; $('rushEnd').hidden=true;
+  $('rushFb').className='rushfb'; $('rushFb').textContent='看部首就知道！';
+  nextRush(); updRush(); tickRush(); rush.timer = setInterval(tickRush, 200);
+}
+function tickRush(){
+  const left = Math.max(0, rush.end-Date.now());
+  $('rushTime').textContent = `⏱ ${Math.ceil(left/1000)} 秒`;
+  $('rushBar').style.width = (left/(CONFIG.RUSH_SECONDS*1000)*100)+'%';
+  if(left<=0 && !rush.over) endRush();
+}
+function nextRush(){ let e; do{ e=rnd(E) }while(e===rush.cur); rush.cur=e;
+  $('rushCard').innerHTML = `<span class="bigchar">${e.zh}</span><span class="bigsym">${e.s}</span>`; }
+function updRush(){ $('rushHud').innerHTML = `${rush.combo>=2?`<span class="combo">${rush.combo} 連對</span>`:''}<span>分對 ${rush.score}</span>`; }
+$('rushBins').addEventListener('click', ev=>{
+  const b = ev.target.closest('[data-cat]'); if(!b || !rush || rush.over) return;
+  const e = rush.cur, ok = b.dataset.cat===e.c, fb = $('rushFb');
+  if(ok){ rush.score++; rush.combo++; rush.bestCombo=Math.max(rush.bestCombo,rush.combo); addStar(e);
+    fb.className='rushfb ok'; fb.textContent=`${label(e)} → ${CATS[e.c].name} ✓`; }
+  else { rush.combo=0; if(!rush.miss.includes(e)) rush.miss.push(e);
+    fb.className='rushfb no'; fb.textContent=`${e.zh}是${CATS[e.c].rule}，要放「${CATS[e.c].name}」`; }
+  bump($('rushCardBox'), ok); nextRush(); updRush();
+});
+function endRush(){
+  rush.over=true; clearInterval(rush.timer);
+  const best = store.get('rushBest', null), isBest = best==null || rush.score>best;
+  if(isBest) store.set('rushBest', rush.score);
+  $('rushPlay').hidden=true; $('rushEnd').hidden=false;
+  $('rushEnd').innerHTML = `
+    <div class="qtag">時間到！</div>
+    <div class="score"><span class="n">${rush.score}</span><span>個分對</span>${isBest?'<span class="pass">新紀錄！</span>':''}</div>
+    <p class="best">最高連對 ${rush.bestCombo}｜這台平板最高 ${isBest?rush.score:best} 個</p>
+    ${rush.miss.length?`<div class="label">這幾個放錯箱子了</div><ul class="memo">${rush.miss.map(e=>`<li data-c="${e.c}"><b>${label(e)}</b><br><span>${CATS[e.c].rule} → ${CATS[e.c].name}</span></li>`).join('')}</ul>`:'<div class="fb ok">一個都沒放錯，太強了！</div>'}
+    <div class="row"><button class="btn alt" data-go="learn">翻檔案庫</button><button class="btn" data-go="rush">再玩一次</button></div>`;
+  window.scrollTo(0,0);
+}
+
+/* ---------- 配對連連看 ---------- */
+function startMatch(){
+  const els = shuffle(E).slice(0, CONFIG.MATCH_PAIRS);
+  match = {tiles: shuffle(els.flatMap(e=>[{e,side:'zh'},{e,side:'s'}])), sel:null, bad:[], done:new Set(), miss:0, start:Date.now(), els};
+  $('mgrid').hidden=false; $('matchEnd').hidden=true;
+  renderMatch(); match.timer = setInterval(()=>$('matchTime').textContent='⏱ '+fmt(Date.now()-match.start), 500);
+  $('matchTime').textContent='⏱ 0:00';
+}
+function renderMatch(){
+  $('mgrid').innerHTML = match.tiles.map((t,i)=>`<button class="mt ${t.side==='s'?'sym':''} ${match.sel===i?'sel':''} ${match.bad.includes(i)?'bad':''} ${match.done.has(i)?'done':''}" data-m="${i}" ${match.done.has(i)?'disabled':''}>${t.side==='s'?t.e.s:t.e.zh}</button>`).join('');
+  $('matchLeft').textContent = `還剩 ${(match.tiles.length-match.done.size)/2} 組｜配錯 ${match.miss} 次`;
+}
+$('mgrid').addEventListener('click', ev=>{
+  const b = ev.target.closest('[data-m]'); if(!b || !match) return;
+  const i = +b.dataset.m; if(match.done.has(i)) return;
+  if(match.sel===null || match.sel===i){ match.sel = match.sel===i ? null : i; match.bad=[]; return renderMatch(); }
+  const a = match.tiles[match.sel], c = match.tiles[i];
+  if(a.e===c.e && a.side!==c.side){ match.done.add(match.sel); match.done.add(i); addStar(a.e); match.sel=null; match.bad=[]; }
+  else { match.miss++; match.bad=[match.sel,i]; match.sel=null; setTimeout(()=>{ if(match){ match.bad=[]; renderMatch(); } }, 500); }
+  renderMatch();
+  if(match.done.size===match.tiles.length) endMatch();
+});
+function endMatch(){
+  clearInterval(match.timer);
+  const t = Date.now()-match.start, best = store.get('matchBest', null), isBest = best==null || t<best;
+  if(isBest) store.set('matchBest', t);
+  $('matchTime').textContent='⏱ '+fmt(t);
+  $('mgrid').hidden=true; $('matchEnd').hidden=false;
+  $('matchEnd').innerHTML = `
+    <div class="score"><span class="n">${fmt(t)}</span>${isBest?'<span class="pass">新紀錄！</span>':''}</div>
+    <p class="best">配錯 ${match.miss} 次｜這台平板最快 ${fmt(isBest?t:best)}</p>
+    <ul class="memo">${match.els.map(e=>`<li data-c="${e.c}"><b>${label(e)}</b><br><span>${CATS[e.c].rule} → ${CATS[e.c].name}。${e.note}</span></li>`).join('')}</ul>
+    <div class="row"><button class="btn alt" data-go="home">回偵探社</button><button class="btn" data-go="match">再來一盤</button></div>`;
+}
+
+/* ---------- 闖關題目 ---------- */
+function distract(e, n=3){
+  const others = E.filter(x=>x!==e);
+  const same = shuffle(others.filter(x=>x.c===e.c)), diff = shuffle(others.filter(x=>x.c!==e.c));
+  return shuffle(same.slice(0,2).concat(diff).slice(0,n));
+}
+function mc(tag, html, answer, wrong, show, cls, ex, els){
+  return {kind:'mc', tag, html, answer, opts:shuffle([answer,...wrong]), show, cls, explain:ex, els, key:tag+answer};
+}
+const showEl = s => label(bySym[s]);
+const showCat = c => `<span class="rad">${CATS[c].rad}</span>${CATS[c].name}`;
+function makeQ(type){
+  const e = rnd(E);
+  switch(type){
+    case 'sort':   return mc('看部首分類', `<span class="bigchar">${e.zh}</span>它常溫下是哪一類？`, e.c, Object.keys(CATS).filter(c=>c!==e.c), showCat, '', explain(e), [e]);
+    case 'zh2sym': return mc('中文找符號', `「${e.zh}」的元素符號是？`, e.s, distract(e).map(x=>x.s), s=>s, 'sym', explain(e), [e]);
+    case 'sym2zh': return mc('符號找中文', `<span class="big">${e.s}</span> 的中文是？`, e.zh, distract(e).map(x=>x.zh), z=>z, 'zhbig', explain(e), [e]);
+    case 'note':   return mc('生活線索', `線索：${e.note}<br>這是哪一個元素？`, e.s, distract(e).map(x=>x.s), showEl, '', explain(e), [e]);
+    case 'odd': {
+      const A = rnd(['metal','gas','stone']), three = shuffle(E.filter(x=>x.c===A)).slice(0,3), odd = rnd(E.filter(x=>x.c!==A));
+      return mc('找出不同類', '哪一個和其他三個<b>不是同一類</b>？', odd.s, three.map(x=>x.s), showEl, '',
+        `${label(odd)} 是${CATS[odd.c].rule}的${CATS[odd.c].name}；其他三個都是${CATS[A].rule}的${CATS[A].name}。`, [odd]);
+    }
+    default: return {kind:'type', tag:'寫出符號', html:`輸入「${e.zh}」的元素符號`, answer:e.s, explain:explain(e), els:[e], key:'type'+e.s};
+  }
+}
+function buildSet(len){
+  const out=[], seen=new Set(); let guard=0;
+  while(out.length<len && guard++<800){
+    const q = makeQ(QTYPES[out.length % QTYPES.length]);
+    if(seen.has(q.key)) continue; seen.add(q.key); out.push(q);
+  }
+  return shuffle(out);
+}
+
+/* ---------- 闖關流程（每關自動存檔，跳出去回來可以接著玩） ---------- */
+const mult = () => game.combo>=6?3:game.combo>=3?2:1;
+function saveGame(){
+  store.set('run', {i:game.i, correct:game.correct, combo:game.combo, bestCombo:game.bestCombo, pts:game.pts,
+    hearts:game.hearts, missed:game.missed.map(e=>e.s), newDone:game.newDone.map(e=>e.s), qn:game.qs.length});
+}
+function startGame(fresh){
+  const saved = store.get('run', null);
+  if(saved && !fresh){
+    game = {...saved, missed:saved.missed.map(s=>bySym[s]), newDone:saved.newDone.map(s=>bySym[s]), qs:buildSet(saved.qn)};
+  } else {
+    game = {i:0, correct:0, combo:0, bestCombo:0, pts:0, hearts:CONFIG.HEARTS, missed:[], newDone:[], qs:buildSet(CONFIG.ROUNDS)};
+    saveGame();
+  }
+  nextQ();
+}
+function updBar(){
+  const comboTag = game.combo>=2 ? `<span class="combo">${game.combo} 連擊${mult()>1?` ×${mult()}`:''}</span>` : '';
+  const h = '♥'.repeat(Math.max(0,game.hearts))+`<span class="off">${'♥'.repeat(CONFIG.HEARTS-Math.max(0,game.hearts))}</span>`;
+  $('hudL').innerHTML = `<span class="hearts" aria-label="剩 ${game.hearts} 顆愛心">${h}</span><span>第 ${Math.min(game.i+1,game.qs.length)} 關</span>`;
+  $('hudR').innerHTML = `${comboTag}<span>${game.pts} 分</span>`;
+  $('prog').style.width = (game.i/game.qs.length*100)+'%';
+}
+function nextQ(){
+  if(game.i>=game.qs.length || game.hearts<=0) return finish();
+  game.cur = game.qs[game.i]; game.answered=false; updBar(); renderQ();
+}
+function renderQ(){
+  const q = game.cur;
+  let h = `<div class="qtag">${q.tag}</div><div class="qtext">${q.html}</div>`;
+  if(q.kind==='mc') h += `<div class="opts">${q.opts.map((o,i)=>`<button class="opt ${q.cls}" data-opt="${i}">${q.show(o)}</button>`).join('')}</div>`;
+  else h += `<form class="typein" id="typeForm"><input id="typeIn" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="3" placeholder="例如 Cu" aria-label="元素符號"><button class="btn">送出</button></form>`;
+  h += `<div id="fbBox"></div>`;
+  $('qcard').innerHTML = h;
+  if(q.kind==='type'){ const inp=$('typeIn'); inp.focus(); $('typeForm').onsubmit=ev=>{ ev.preventDefault(); if(inp.value.trim() && !game.answered) judgeType(inp.value.trim()); }; }
+}
+$('qcard').addEventListener('click', ev=>{
+  const q = game?.cur; if(!q || game.answered || q.kind!=='mc') return;
+  const o = ev.target.closest('[data-opt]'); if(!o) return;
+  const v = q.opts[+o.dataset.opt], ok = v===q.answer;
+  document.querySelectorAll('.opt').forEach((b,i)=>{ b.disabled=true; if(q.opts[i]===q.answer) b.classList.add('right'); });
+  if(!ok) o.classList.add('wrong');
+  judge(ok);
+});
+function judgeType(v){
+  const q = game.cur, ok = v===q.answer;
+  const hint = (!ok && v.toLowerCase()===q.answer.toLowerCase()) ? '注意大小寫：第一個字母大寫，第二個字母小寫。' : '';
+  $('typeIn').disabled=true; judge(ok, hint);
+}
+function judge(ok, hint=''){
+  const q = game.cur; game.answered=true;
+  let gain = '';
+  if(ok){
+    game.correct++; game.combo++; game.bestCombo=Math.max(game.bestCombo,game.combo);
+    const p = CONFIG.BASE_POINTS*mult(); game.pts += p; floatText('+'+p);
+    const fresh = q.els.filter(e=>addStar(e)); fresh.forEach(e=>game.newDone.push(e));
+    if(fresh.length) gain = `<br>${fresh.map(e=>e.zh).join('、')}的檔案收集完成！`;
+  } else {
+    game.combo=0; game.hearts--;
+    q.els.forEach(e=>{ if(!game.missed.includes(e)) game.missed.push(e); });
+  }
+  bump($('qcard'), ok);
+  game.i++;
+  const over = game.i>=game.qs.length || game.hearts<=0;
+  const head = ok ? rnd(CHEER) : (game.hearts<=0 ? '愛心用完了！' : rnd(OOPS));
+  $('fbBox').innerHTML = `<div class="fb ${ok?'ok':'no'}">${head}<small>${hint?hint+'<br>':''}${q.explain}${gain}</small></div>
+    <div class="row" style="margin-top:12px"><button class="btn" id="nextBtn">${over?'看破案結算':'下一關'}</button></div>`;
+  $('nextBtn').onclick = nextQ; $('nextBtn').focus({preventScroll:true});
+  saveGame(); updBar();
+}
+
+/* ---------- 戰績卡與驗證碼 ---------- */
+function hash4(str){ let h=0x811c9dc5; for(const ch of str){ h^=ch.codePointAt(0); h=Math.imul(h,0x01000193)>>>0; }
+  return clean(h.toString(36).padStart(4,'0').slice(-4)); }
+const normName = n => String(n).replace(/\s+/g,'');
+const clean = x => x.toUpperCase().replace(/O/g,'0').replace(/I/g,'1'); // 驗證碼不用 O 和 I，避免和 0、1 搞混
+function makeCode(name, pts){
+  const run = clean(Math.floor(Date.now()/1000).toString(36).slice(-5));
+  return run+'-'+hash4(CONFIG.SECRET+'|'+normName(name)+'|'+pts+'|'+run);
+}
+function checkCode(name, pts, code){
+  const m = clean(String(code).trim()).match(/^([0-9A-Z]{5})-?([0-9A-Z]{4})$/);
+  return !!m && hash4(CONFIG.SECRET+'|'+normName(name)+'|'+String(pts).trim()+'|'+m[1])===m[2];
+}
+function finish(){
+  game.cleared = game.hearts>0;
+  game.title = CONFIG.TITLES.find(t=>game.pts>=t.min).name;
+  const b = store.get('best',null); game.isBest = !b || game.pts>b.pts;
+  if(game.isBest) store.set('best',{pts:game.pts,title:game.title});
+  saveGame();
+  $('play').hidden=true; $('result').hidden=false;
+  $('resCard').innerHTML = `
+    <div class="qtag">任務結束！</div>
+    <div class="qtext">${game.cleared?`${CONFIG.ROUNDS} 關全部破案！`:`你闖到了第 ${game.i} 關`}<br>寫上名字，領取你的戰績卡</div>
+    <form class="namebox" id="claimForm">
+      <input id="stuName" placeholder="座號＋名字，例如 07 王小明" aria-label="座號與名字" maxlength="20" required>
+      <button class="btn">領取戰績卡</button>
+    </form>
+    <p class="best" id="claimMsg">領取後名字就不能再改，截圖交給老師就能加分。</p>`;
+  $('claimForm').onsubmit = ev=>{ ev.preventDefault();
+    const n = $('stuName').value.trim();
+    if(normName(n).length<2){ $('claimMsg').textContent='請寫上座號和名字，老師才知道是誰的戰績。'; $('stuName').focus(); return; }
+    const now = new Date();
+    const card = {name:n, pts:game.pts, title:game.title, cleared:game.cleared, i:game.i, correct:game.correct,
+      bestCombo:game.bestCombo, newDone:game.newDone.length, isBest:game.isBest, missed:game.missed.map(e=>e.s),
+      code:makeCode(n, game.pts), d:`${now.getMonth()+1}/${now.getDate()} ${now.toLocaleTimeString('zh-TW',{hour12:false})}`};
+    store.set('card', card); store.del('run'); showCard(card); };
+  window.scrollTo(0,0);
+}
+function showCard(c){
+  $('resCard').innerHTML = `
+    <div class="qtag">${CONFIG.CLASS_NAME} 元素偵探社｜戰績卡</div>
+    <div class="playername">${c.name.replace(/</g,'&lt;')}</div>
+    <div class="titlecard"><span class="best">${c.cleared?`${CONFIG.ROUNDS} 關全部破案！獲得稱號`:`闖到第 ${c.i} 關，獲得稱號`}</span><span class="rank">${c.title}</span></div>
+    <div class="score"><span class="n">${c.pts}</span><span>/ ${maxScore()} 分</span>${c.isBest?'<span class="pass">新紀錄！</span>':''}</div>
+    <div class="statrow">
+      <div class="stat"><b>${c.correct}</b><span>破案</span></div>
+      <div class="stat"><b>${c.bestCombo}</b><span>最高連擊</span></div>
+      <div class="stat"><b>${c.newDone}</b><span>新收集</span></div>
+    </div>
+    <div class="codebox"><span>驗證碼</span><b>${c.code}</b><small>${c.d}</small></div>
+    <p class="best">把這一頁截圖交給老師。每張戰績卡的驗證碼都不一樣，同一張重複交只算一次。</p>
+    ${c.missed.length?`<div class="label">這幾個元素下次要認出來</div><ul class="memo">${c.missed.map(s=>bySym[s]).map(e=>`<li data-c="${e.c}"><b>${label(e)}</b><br><span>${CATS[e.c].rule} → ${CATS[e.c].name}。${e.note}</span></li>`).join('')}</ul>`:'<div class="fb ok">一題都沒失手，太強了！</div>'}
+    <div class="row"><button class="btn alt" data-go="learn">翻檔案庫</button><button class="btn" data-go="quiznew">再闖一次</button></div>`;
+  window.scrollTo(0,0);
+}
+
+/* ---------- 老師驗證 ---------- */
+$('verifyForm').onsubmit = ev=>{ ev.preventDefault();
+  const ok = checkCode($('vName').value, $('vPts').value, $('vCode').value), r = $('vResult');
+  r.hidden=false; r.className='fb '+(ok?'ok':'no');
+  r.innerHTML = ok ? '驗證通過<small>名字、分數和驗證碼都對得上。同一個驗證碼只給一次加分。</small>'
+                   : '對不上<small>名字（含座號）、分數或驗證碼和戰績卡不一致，可能被改過。請照截圖上的字一模一樣輸入。</small>';
+};
+
+renderHome();
+</script>
+
+</body></html>

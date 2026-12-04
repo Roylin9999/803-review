@@ -295,7 +295,7 @@ h1 em{font-style:normal;background:var(--yellow);color:#2a1d3d;padding:0 8px;bor
 
   <!-- 偵探社（首頁） -->
   <section id="home" class="wrap">
-    <div class="hero"><img src="img/A1.webp" alt="原子偵探"><div><b>嗨！我是原子偵探</b><span>跟我一起看部首破案，把常見元素通通認出來！</span><div style="margin-top:8px" id="videoBtn" hidden><button class="btn" data-go="video">▶ 先看元素介紹影片</button></div></div></div>
+    <div class="hero"><img src="img/A1.webp" alt="原子偵探"><div><b>嗨！我是原子偵探</b><span>跟我一起看部首破案，把常見元素通通認出來！</span><div style="margin-top:8px" id="videoBtn"><button class="btn" data-go="video">▶ 先看元素介紹影片</button></div></div></div>
     <div class="panel">
       <div class="label">破案口訣：看部首就知道它是什麼</div>
       <div class="rules" id="rules"></div>
@@ -305,7 +305,7 @@ h1 em{font-style:normal;background:var(--yellow);color:#2a1d3d;padding:0 8px;bor
       <div class="progress"><i id="colBar"></i></div>
       <p class="best" id="bestLine"></p>
     </div>
-    <div class="panel bingopanel" id="classPanel" hidden>
+    <div class="panel bingopanel" id="classPanel">
       <div class="label">全班一起玩</div>
       <div class="modes">
         <button class="mode" data-go="bingo"><b>元素賓果</b><span>拿一張賓果卡，看線索點符號，連成一線喊「賓果！」</span></button>
@@ -598,12 +598,6 @@ function renderHome(){
                            + (run?'<button class="ghost" data-go="quiznew">放棄這局，重新闖關</button>':'');
   $('homeExtra').hidden = !card && !run;
 }
-// 「全班一起玩」預設藏起來：連點標題三下才出現（再點三下收起來）
-let classOpen = false, taps = [];
-document.querySelector('h1').addEventListener('click', ()=>{
-  const now = Date.now(); taps = taps.filter(t=>now-t<1200); taps.push(now);
-  if(taps.length>=3){ taps=[]; classOpen=!classOpen; $('classPanel').hidden=!classOpen; $('videoBtn').hidden=!classOpen; if(classOpen){ show('home'); $('classPanel').scrollIntoView?.({block:'center'}); } }
-});
 let resetArm = false;
 $('resetBtn').onclick = ()=>{
   const b = $('resetBtn');
@@ -1120,5 +1114,6 @@ $('verifyForm').onsubmit = ev=>{ ev.preventDefault();
 
 renderHome();
 </script>
+
 
 </body></html>

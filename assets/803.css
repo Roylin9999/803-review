@@ -8,16 +8,16 @@
 :root {
   /* 底色 */
   --x-bg: #dfefef;
-  --x-bg-2: #c9ebec;
+  --x-bg-2: #d3eeee;
   --x-bg-3: #b8e6e4;
   --x-surface: #ffffff;
   --x-line: #cbe2e1;
   /* 文字 */
-  --x-ink: #1d4a47;
-  --x-muted: #5a7f7c;
+  --x-ink: #143c39;
+  --x-muted: #3d6461;
   /* 主色 */
   --x-teal: #00a9a5;
-  --x-teal-ink: #06827d;   /* 用在文字、按鈕底色（白字可讀） */
+  --x-teal-ink: #05736e;   /* 用在文字、按鈕底色（白字可讀） */
   --x-deep: #036e68;
   --x-mint: #80c1bb;
   --x-yellow: #fae33b;

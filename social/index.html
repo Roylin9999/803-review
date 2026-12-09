@@ -3,7 +3,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+
 <style>
 /* Layout: an explorer's atlas. Hero with Roy waving, then three "routes" (grades), each a row of chapter stops on a contour-line paper ground. */
 :root{
@@ -124,7 +124,50 @@ section{margin-top:30px;scroll-margin-top:70px}
 .vcard.wip{grid-column:1/-1}.vcard.wip .ph{aspect-ratio:auto!important;padding:14px}
 .card .vlink{font-size:13px;font-weight:700;color:var(--c);text-decoration:none;border-bottom:2px solid var(--soft)}
 </style>
+<link rel="stylesheet" href="../assets/803.css">
+<style>
+/* ===== 803 設計系統：社會探險地圖外觀 ===== */
+:root{
+  --paper:#dfefef; --paper-2:#c9ebec; --card:#ffffff; --ink:#1d4a47; --muted:#5a7f7c; --line:#cbe2e1;
+  --g7:#06827d; --g7-soft:#d3efec; --sun:#fae33b; --stamp:#8aaeaa;
+  --display:var(--x-font-display); --body:var(--x-font-body);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0d2423; --paper-2:#123130; --card:#14302f; --ink:#e2f4f2; --muted:#9cc3bf; --line:#24504d;
+  --g7:#3fd0c8; --g7-soft:#173a38; --sun:#f5d84a; --stamp:#5d8784}}
+body{background-image:none}
+h1,.ghead h2,.card h3,.vhead h4,.shead b{font-weight:900}
+.hero{border:0;border-radius:40px 40px 40px 8px;box-shadow:var(--x-shadow);padding:26px 30px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-36px;top:-36px;width:120px;height:120px;border-radius:50%;background:var(--sun);opacity:.9;z-index:0}
+.hero>*{position:relative;z-index:1}
+h1{color:var(--x-teal-ink)}
+.bar{border:0;background:var(--paper-2)}
+.bar i{background:var(--x-teal)}
+.nav a{border:1.5px solid var(--line);box-shadow:none!important;transition:transform .3s var(--x-ease),border-color .2s}
+.nav a:hover{border-color:var(--x-teal)}
+.nav a[aria-current="true"]{border-color:transparent;background:var(--x-teal-ink)}
+.ghead{border-bottom:2px dotted var(--c)}
+.ghead .book{border-radius:999px;padding:2px 12px}
+.card{border:0;border-radius:24px;box-shadow:var(--x-shadow);transition:transform .4s var(--x-ease),box-shadow .3s}
+.card.live{border:0;box-shadow:var(--x-shadow-pop);outline:2px solid var(--c);outline-offset:-2px}
+.card.live:hover{transform:translateY(-4px)}
+.card.live .go{border:0;border-radius:999px;padding:8px 16px}
+.card.live .badge{border:0;padding:2px 12px}
+.card.todo,.card.extra{border:2px dashed var(--line);box-shadow:none;background:transparent}
+.vids{border:0;border-radius:28px;box-shadow:var(--x-shadow)}
+.vcard video{border:0;border-radius:16px}
+.filt button{border:1.5px solid var(--line);border-radius:999px}
+.filt button[aria-pressed="true"]{border-color:var(--sun)}
+.shead b{border:0;border-radius:999px;padding:0 14px}
+.outro{border:0;border-radius:28px;box-shadow:var(--x-shadow)}
+</style>
 
+
+<nav class="x-bar" aria-label="網站導覽">
+  <a class="x-logo" href="../"><b>803</b><span class="x-sm">複習基地</span></a>
+  <span class="x-crumbs"><span class="x-sl">/</span><a href="../#social">社會</a><span class="x-sl">/</span><strong>社會探險地圖</strong></span>
+  <a class="x-home" href="../#social"><span>回複習基地</span></a>
+</nav>
 <div class="wrap">
   <header class="hero">
     <img src="img/wave.png" alt="Roy老師揮手打招呼">

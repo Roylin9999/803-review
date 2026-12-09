@@ -1,0 +1,115 @@
+/* =====================================================================
+   803 複習基地・共用設計系統
+   風格：薄荷綠底、藍綠主色、圓體大標、黃色太陽點綴、山丘與雲朵。
+   每一頁都載入這支檔案；各頁只需要在自己的 <style> 裡補細節。
+   ===================================================================== */
+@import url("https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700;900&family=Huninn&family=Fredoka:wght@500;600;700&display=swap");
+
+:root {
+  /* 底色 */
+  --x-bg: #dfefef;
+  --x-bg-2: #c9ebec;
+  --x-bg-3: #b8e6e4;
+  --x-surface: #ffffff;
+  --x-line: #cbe2e1;
+  /* 文字 */
+  --x-ink: #1d4a47;
+  --x-muted: #5a7f7c;
+  /* 主色 */
+  --x-teal: #00a9a5;
+  --x-teal-ink: #06827d;   /* 用在文字、按鈕底色（白字可讀） */
+  --x-deep: #036e68;
+  --x-mint: #80c1bb;
+  --x-yellow: #fae33b;
+  --x-coral: #f36247;
+  /* 科目色 */
+  --c-chinese: #e3604a;
+  --c-english: #3a8fd6;
+  --c-math: #8a6fd1;
+  --c-science: #12a06c;
+  --c-social: #d4921a;
+  --c-music: #e0628f;
+  /* 字體 */
+  --x-font-display: "Zen Maru Gothic", "Huninn", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --x-font-body: "Huninn", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif;
+  --x-font-latin: "Fredoka", "Huninn", system-ui, sans-serif;
+  /* 形狀與陰影 */
+  --x-r-sm: 12px;
+  --x-r: 22px;
+  --x-r-lg: 36px;
+  --x-shadow: 0 1px 0 rgb(3 110 104 / .05), 0 14px 30px -18px rgb(3 110 104 / .45);
+  --x-shadow-pop: 0 2px 0 rgb(3 110 104 / .06), 0 22px 40px -18px rgb(3 110 104 / .55);
+  --x-ease: cubic-bezier(.34, 1.56, .64, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --x-bg: #0d2423; --x-bg-2: #123130; --x-bg-3: #17403e; --x-surface: #14302f; --x-line: #24504d;
+    --x-ink: #e2f4f2; --x-muted: #9cc3bf; --x-teal: #3fd0c8; --x-teal-ink: #3fd0c8; --x-deep: #0a5752; --x-mint: #4f9b95;
+    --c-chinese: #f08a73; --c-english: #72b3ee; --c-math: #b39cf0; --c-science: #4fd39a; --c-social: #eeb64c; --c-music: #f28fb2;
+    --x-shadow: 0 14px 30px -18px rgb(0 0 0 / .7); --x-shadow-pop: 0 22px 40px -18px rgb(0 0 0 / .8);
+  }
+}
+:root[data-theme="dark"] {
+  --x-bg: #0d2423; --x-bg-2: #123130; --x-bg-3: #17403e; --x-surface: #14302f; --x-line: #24504d;
+  --x-ink: #e2f4f2; --x-muted: #9cc3bf; --x-teal: #3fd0c8; --x-teal-ink: #3fd0c8; --x-deep: #0a5752; --x-mint: #4f9b95;
+  --c-chinese: #f08a73; --c-english: #72b3ee; --c-math: #b39cf0; --c-science: #4fd39a; --c-social: #eeb64c; --c-music: #f28fb2;
+  --x-shadow: 0 14px 30px -18px rgb(0 0 0 / .7); --x-shadow-pop: 0 22px 40px -18px rgb(0 0 0 / .8);
+  color-scheme: dark;
+}
+
+/* ---------- 共用頁首列（各科頁面） ---------- */
+.x-bar {
+  position: relative; z-index: 40;
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 10px max(14px, env(safe-area-inset-left, 0px)) 10px max(14px, env(safe-area-inset-right, 0px));
+  padding-top: max(10px, env(safe-area-inset-top, 0px));
+  background: var(--x-bg);
+  color: var(--x-ink);
+  font-family: var(--x-font-body);
+  font-size: 15px; line-height: 1.3;
+  border-bottom: 1px solid var(--x-line);
+}
+.x-bar a { color: inherit; text-decoration: none; }
+.x-logo {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--x-font-display); font-weight: 900; color: var(--x-teal-ink);
+}
+.x-logo b {
+  display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%;
+  background: var(--x-teal); color: #fff; font-family: var(--x-font-latin); font-weight: 700; font-size: 15px; letter-spacing: -.02em;
+  box-shadow: inset 0 -3px 0 rgb(0 0 0 / .12);
+}
+.x-crumbs { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; color: var(--x-muted); }
+.x-crumbs .x-sl { color: var(--x-mint); font-family: var(--x-font-latin); font-weight: 600; }
+.x-crumbs strong { color: var(--x-ink); font-weight: 400; }
+.x-home {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 6px;
+  background: var(--x-surface); border: 1.5px solid var(--x-line); border-radius: 999px; padding: 6px 14px 6px 8px;
+  color: var(--x-teal-ink) !important; transition: transform .25s var(--x-ease), border-color .2s;
+}
+.x-home::before { content: "←"; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--x-yellow); color: #1d4a47; font-size: 13px; }
+.x-home:hover { transform: translateY(-2px); border-color: var(--x-teal); }
+.x-bar :focus-visible { outline: 3px solid var(--x-teal); outline-offset: 2px; border-radius: 8px; }
+/* 深色實驗室頁面用的版本 */
+.x-bar.night { --x-bg: #082221; --x-surface: #0e302e; --x-line: #1c4644; --x-ink: #e2f4f2; --x-muted: #8fb9b5; --x-teal-ink: #5fe0d8; --x-mint: #3f8a85; }
+@media (max-width: 520px) {
+  .x-sm { display: none; }
+  .x-home span { display: none; }
+  .x-home { padding: 6px; }
+}
+
+/* ---------- 共用小元件 ---------- */
+.x-eyebrow { font-family: var(--x-font-latin); font-weight: 600; letter-spacing: .16em; font-size: 13px; color: var(--x-teal-ink); text-transform: uppercase; }
+.x-arrow {
+  display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; flex: none;
+  background: var(--x-teal); color: #fff; font-size: 18px; line-height: 1;
+  transition: transform .3s var(--x-ease), background .2s;
+}
+
+/* 捲動進場動畫：加上 class="x-reveal"，由 803.js 或頁面程式加上 .in */
+.x-reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s var(--x-ease); }
+.x-reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .x-reveal { opacity: 1; transform: none; transition: none; }
+}

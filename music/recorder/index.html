@@ -57,8 +57,30 @@ main{padding:10px max(3vw,12px) 30px;max-width:1240px;margin:0 auto}
 @media(prefers-reduced-motion:reduce){.n.on{transform:none}}
 @media(max-width:600px){.score{grid-template-columns:minmax(0,1fr)}}
 </style>
+<link rel="stylesheet" href="../../assets/803.css">
+<style>
+/* ===== 803 設計系統：直笛頁外觀 ===== */
+:root{--bg:light-dark(#dfefef,#0d2423);--card:light-dark(#fff,#14302f);--ink:light-dark(#1d4a47,#e2f4f2);--mut:light-dark(#5a7f7c,#9cc3bf);--main:light-dark(#06827d,#2fb9b2);--acc:#f36247;--line:light-dark(#cbe2e1,#24504d)}
+body{font-family:var(--x-font-body)}
+header{position:relative;overflow:hidden;background:var(--x-teal);padding:26px max(4vw,16px) 30px;border-radius:0 0 0 64px;margin-left:max(0px,3vw);gap:8px 16px}
+header::after{content:"";position:absolute;right:-30px;top:-40px;width:130px;height:130px;border-radius:50%;background:var(--x-yellow);opacity:.95}
+header h1{font-family:var(--x-font-display);font-weight:900;font-size:clamp(26px,5vw,40px);letter-spacing:.03em;position:relative;z-index:1}
+header .sub{position:relative;z-index:1;background:rgb(255 255 255 / .18);border-radius:999px;padding:3px 12px;opacity:1}
+.ctl{margin-top:14px;box-shadow:0 14px 30px -22px rgb(3 110 104 / .6)}
+button,select{border-radius:999px;padding:0 15px}
+.play{box-shadow:inset 0 -3px 0 rgb(0 0 0 / .12)}
+.m{border-radius:18px;border-width:1.5px;box-shadow:var(--x-shadow)}
+.n{border-radius:12px}
+.jp{font-family:var(--x-font-latin)}
+</style>
+
 </head>
 <body>
+<nav class="x-bar" aria-label="網站導覽">
+  <a class="x-logo" href="../../"><b>803</b><span class="x-sm">複習基地</span></a>
+  <span class="x-crumbs"><span class="x-sl">/</span><a href="../../#music">音樂</a><span class="x-sl">/</span><strong>手牽手 直笛練習</strong></span>
+  <a class="x-home" href="../../#music"><span>回複習基地</span></a>
+</nav>
 <header><h1>手牽手 直笛練習</h1><span class="sub">G 大調・4/4・簡譜 1=C・p.249</span></header>
 <div class="ctl">
  <div class="row">

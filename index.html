@@ -80,6 +80,17 @@ const SUBJECTS = [
     ],
   },
 ];
+
+/* ★ 首頁醒目入口（不屬於任何一科的重要連結）。不需要時把整筆刪掉就好。
+   想加一行黃色提醒，就在那筆加上 todo: "提醒文字" */
+const FEATURED = [
+  {
+    title: "寶中升學島",
+    tag: "升學・九年級準備",
+    url: "https://tinyurl.com/3renbmxr",
+    note: "興趣問卷（24 題約 5 分鐘）找出適合的群科，還有新竹各高中職科別與歷年落點、科別介紹、117 新制積分試算。",
+  },
+];
 </script>
 
 <style>
@@ -173,6 +184,31 @@ button { font: inherit; color: inherit; }
 .about h2 { margin: 8px 0 14px; font-size: clamp(26px, 3.6vw, 38px); line-height: 1.45; color: var(--x-teal-ink); }
 .about p { margin: 0; color: var(--x-muted); max-width: 32em; }
 .hills { width: 100%; max-width: 520px; justify-self: end; }
+
+
+/* ---------- 醒目入口 ---------- */
+.feature { display: grid; gap: 16px; padding-top: 34px; }
+.feat {
+  position: relative; overflow: hidden; display: grid; grid-template-columns: 132px minmax(0, 1fr) auto; gap: 22px; align-items: center;
+  background: #fff; border: 1.5px solid var(--x-line); border-radius: var(--x-r-lg); padding: 22px 28px; color: var(--x-ink); text-decoration: none;
+  box-shadow: var(--x-shadow); transition: transform .45s var(--x-ease), box-shadow .3s, border-color .2s;
+}
+.feat:hover { transform: translateY(-4px); box-shadow: var(--x-shadow-pop); border-color: var(--x-teal); }
+.feat:hover .x-arrow { transform: translateX(4px); }
+.feat::after { content: ""; position: absolute; right: -46px; top: -46px; width: 120px; height: 120px; border-radius: 50%; background: var(--x-yellow); opacity: .85; }
+.feat .ico { position: relative; width: 132px; aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--x-bg-2); }
+.feat .ico > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.feat small { color: var(--x-teal-ink); font-size: 14px; letter-spacing: .06em; }
+.feat h3 { margin: 2px 0 6px; font-size: clamp(24px, 3vw, 32px); line-height: 1.3; color: var(--x-teal-ink); }
+.feat p { margin: 0; color: var(--x-muted); }
+.feat .todo { display: inline-block; margin-top: 10px; background: color-mix(in srgb, var(--x-yellow) 55%, #fff); color: var(--x-ink); border-radius: 999px; padding: 3px 14px; font-size: 15px; }
+.feat .x-arrow { position: relative; z-index: 1; width: 52px; height: 52px; font-size: 22px; background: var(--x-teal-ink); }
+@media (max-width: 620px) {
+  .feat { grid-template-columns: 72px minmax(0, 1fr); gap: 14px; padding: 18px; border-radius: 26px; }
+  .feat .ico { width: 72px; }
+  .feat .x-arrow { display: none; }
+  .feat .todo { font-size: 14px; }
+}
 
 /* ---------- 科目圓圈 ---------- */
 .subjects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 34px; padding-block: 40px 70px; }
@@ -379,6 +415,8 @@ footer .brand .mark { background: #fff; color: #04736e; }
     </svg>
   </section>
 
+  <section class="feature" id="feature" aria-label="重要入口"></section>
+
   <section class="subjects" id="subjects" role="tablist" aria-label="科目"></section>
 </div>
 
@@ -500,6 +538,29 @@ footer .brand .mark { background: #fff; color: #04736e; }
       <g fill="var(--x-coral)"><path d="M570 170l6 10 6-10Z"/><path d="M600 160l6 10 6-10Z"/><path d="M630 158l6 10 6-10Z"/><path d="M660 166l6 10 6-10Z"/></g>
       <g fill="#fff"><path d="M180 110h80a14 14 0 0 0 0-28 20 20 0 0 0-36-6 16 16 0 0 0-30 8 13 13 0 0 0-14 26Z"/><path d="M1280 70h60a11 11 0 0 0 0-22 15 15 0 0 0-28-4 12 12 0 0 0-22 6 10 10 0 0 0-10 20Z"/></g>
     </svg>${photo("assets/img/footer.webp")}`;
+  }
+
+
+  function islandArt() {
+    return `<svg viewBox="0 0 200 200" aria-hidden="true">
+      <rect width="200" height="200" fill="var(--x-bg-2)"/>
+      <circle cx="150" cy="52" r="18" fill="var(--x-yellow)"/>
+      <path d="M-10 150c40-10 80-12 110-6s70 6 110-4v70H-10Z" fill="var(--x-teal)" opacity=".35"/>
+      <ellipse cx="100" cy="146" rx="62" ry="16" fill="#f2d98b"/>
+      <path d="M46 142c10-30 30-46 54-46s44 16 54 46Z" fill="var(--x-mint)"/>
+      <rect x="96" y="68" width="5" height="58" rx="2" fill="#1d4a47"/>
+      <path d="M100 74h40l8 9-8 9h-40Z" fill="var(--c-chinese)"/>
+      <path d="M98 98H62l-8 9 8 9h36Z" fill="var(--x-teal-ink)"/>
+      <path d="M0 176c30-8 60-8 100 0s70 8 100 0v30H0Z" fill="var(--x-teal)"/>
+    </svg>${photo("assets/img/feature-island.webp")}`;
+  }
+  function renderFeatured() {
+    const list = (typeof FEATURED !== "undefined" ? FEATURED : []).filter(ready);
+    $("feature").hidden = !list.length;
+    $("feature").innerHTML = list.map(f => `<a class="feat x-reveal" href="${esc(f.url)}" target="_blank" rel="noopener">
+      <span class="ico">${islandArt()}</span>
+      <span><small>${esc(f.tag || "")}</small><h3 class="disp">${esc(f.title)}</h3><p>${esc(f.note || "")}</p>${f.todo ? `<span class="todo">${esc(f.todo)}</span>` : ""}</span>
+      <span class="x-arrow" aria-hidden="true">→</span></a>`).join("");
   }
 
   /* ---------- 繪製 ---------- */
@@ -638,6 +699,7 @@ footer .brand .mark { background: #fff; color: #04736e; }
   function watch() { document.querySelectorAll(".x-reveal:not(.in)").forEach(el => io ? io.observe(el) : el.classList.add("in")); }
 
   renderStatic();
+  renderFeatured();
   const startId = location.hash.slice(1);
   select(startId, false);
   watch();

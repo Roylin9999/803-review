@@ -65,6 +65,7 @@ const SUBJECTS = [
     en: "SOCIAL",
     tagline: "歷史、地理、公民",
     links: [
+      { title: "國中地理島 3D 版：臺灣・中國・日本・韓國", type: "小遊戲", url: "https://baozhong-quiz.joy23419.workers.dev/geo", note: "解任務、打怪獸、收集怪獸卡，可組隊闖關。用 Google 帳號或 Email 登入（10 天內綁 Google）。最快進日本前 10 名拿勳章，截圖給老師地理加 5 分！", isNew: true },
       { title: "Roy老師的社會探險地圖", type: "網頁", url: "social/", note: "地理・歷史・公民互動課、段考複習、宋朝穿越短片", isNew: true },
     ],
   },
@@ -276,16 +277,16 @@ button { font: inherit; color: inherit; }
 .foot-art { position: relative; margin-top: 30px; }
 .foot-art .pic { position: relative; width: 100%; aspect-ratio: 1440 / 360; }
 .foot-art .pic > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: bottom; }
-footer { background: var(--x-bg-3); color: var(--x-ink); padding: 34px 0 calc(30px + env(safe-area-inset-bottom, 0px)); margin-top: -2px; }
+footer { background: #04736e; color: #fff; padding: 34px 0 calc(30px + env(safe-area-inset-bottom, 0px)); margin-top: -2px; }
 footer .wrap { display: grid; grid-template-columns: auto 1fr auto; gap: 24px 40px; align-items: start; }
-footer .brand .txt b { color: var(--x-teal-ink); }
-footer .brand .txt small { color: var(--x-muted); }
-footer .brand .mark { background: var(--x-teal-ink); color: #fff; }
+footer .brand .txt b { color: #fff; }
+footer .brand .txt small { color: #d5efed; }
+footer .brand .mark { background: #fff; color: #04736e; }
 .flinks { display: grid; grid-template-columns: repeat(3, auto); gap: 4px 28px; justify-content: start; font-size: 14px; }
 .flinks a { text-decoration: none; }
 .flinks a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
-.fnote { font-size: 14px; color: var(--x-muted); text-align: right; }
-.fnote b { display: block; color: var(--x-ink); font-weight: 400; font-size: 15px; }
+.fnote { font-size: 14px; color: #d5efed; text-align: right; }
+.fnote b { display: block; color: #fff; font-weight: 400; font-size: 15px; }
 
 /* ---------- 深色模式微調 ---------- */
 :root[data-theme="dark"] .lib { background: #112c2b; }
